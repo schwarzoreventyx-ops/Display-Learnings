@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rough Cut: our AI videos and what they taught us</title>
+<meta name="description" content="Nineteen videos made with AI and code, the real problems behind them, and what we learned making each one.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Rough Cut">
+<meta property="og:description" content="None of these people exist. Their problems do.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M10 6h8.500a6 6 0 0 1 2 11.600L24 26h-4.500l-3-8H14v8h-4zm4 3.500v5h4a2.500 2.500 0 0 0 0-5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="f/LeagueGothic-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the videos</a>
+<div id="home">
+  <header class="hero">
+    <div class="wall" aria-hidden="true">
+      <video muted loop playsinline poster="i/hero-1.jpg" src="v/hero-1.mp4"></video>
+      <video muted loop playsinline poster="i/hero-2.jpg" src="v/hero-2.mp4"></video>
+      <video muted loop playsinline poster="i/hero-4.jpg" src="v/hero-4.mp4"></video>
+      <video muted loop playsinline poster="i/hero-3.jpg" src="v/hero-3.mp4"></video>
+    </div>
+    <p class="logo">Rough Cut</p>
+    <button class="still" type="button" aria-pressed="false">Pause</button>
+    <h1>None of these people exist. Their problems do.</h1>
+  </header>
+  <nav class="bar" aria-label="Sections">
+    <a class="mark" href="#/" aria-label="Rough Cut, top of page">R</a>
+    <button type="button" data-f="All" aria-pressed="true">All</button>
+    <button type="button" data-f="Enamor" aria-pressed="false">Enamor</button>
+    <button type="button" data-f="UV Doux" aria-pressed="false">UV Doux</button>
+    <button type="button" data-f="Yogabar" aria-pressed="false">Yogabar</button>
+    <button type="button" data-f="Films" aria-pressed="false">Films</button>
+    <button type="button" data-f="Made free" aria-pressed="false">Made free</button>
+    <a class="jump" href="#/learned">What we learned</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <p class="intro">We make short ads with AI. Before writing a script, we read what real buyers complain about. Then we make a video that answers one complaint. We also make films, and some videos that cost nothing, drawn by code on a laptop. Here are nineteen, with how each was made and what it taught us. <a href="#/bamboo-kit">Start with the first video</a></p>
+    <section class="grid" id="grid" aria-label="Videos"></section>
+  </main>
+  <section class="learned" id="learned" tabindex="-1">
+    <h2>What we learned</h2>
+    <div class="rules" id="rules"></div>
+  </section>
+  <section class="how">
+    <h2>How we make one</h2>
+    <ol>
+      <li><b>Find the complaint.</b> We read reviews, Reddit and other brands’ ads, and choose one problem.</li>
+      <li><b>Write it like people talk.</b> One person, one problem, one product. Hindi first.</li>
+      <li><b>Cast once.</b> We design an AI person, approve the face, and use the same one every time.</li>
+      <li><b>Draw every shot.</b> A still picture costs 2 credits. A second of video costs 1.</li>
+      <li><b>Film and edit.</b> Short clips, joined on the voice. Captions follow the sound.</li>
+      <li><b>Check it.</b> Words, face, pack and claims. Then the brand has the last word.</li>
+    </ol>
+  </section>
+  <section class="free">
+    <h2>The free way</h2>
+    <p class="lead">Seven of these videos used no video credits. Claude writes the code, and the laptop draws every frame. The work counts towards a Claude plan, but drawing a video again costs nothing.</p>
+    <dl>
+      <div><dt>Story</dt><dd>One true fact or one simple rule. We check it and save the sources before writing.</dd></div>
+      <div><dt>Voice</dt><dd>Made on the laptop with <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro</a> or <a href="https://huggingface.co/k2-fsa/OmniVoice" target="_blank" rel="noopener">OmniVoice</a>. It comes first, because the pictures follow it.</dd></div>
+      <div><dt>Pictures</dt><dd>Drawn in code. 3D scenes use <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>; flat cartoons use shapes.</dd></div>
+      <div><dt>Sound</dt><dd>Music and effects are made by code too, so there is no music to license.</dd></div>
+      <div><dt>Video</dt><dd>A hidden browser saves each frame, and <a href="https://ffmpeg.org" target="_blank" rel="noopener">ffmpeg</a> joins them. Two of them use <a href="https://www.remotion.dev" target="_blank" rel="noopener">Remotion</a>.</dd></div>
+      <div><dt>Limits</dt><dd>It can’t make real-looking people. For those we still pay for AI video.</dd></div>
+    </dl>
+  </section>
+  <footer>
+    <p class="logo">Rough Cut</p>
+    <p>The people in these videos are AI-generated or drawn. They are not customers, and nothing here is a review. The ads are drafts and may change after the brands check them.</p>
+  </footer>
+</div>
+<div id="deck" hidden>
+  <div class="track" id="track" tabindex="-1"></div>
+  <nav class="pager" aria-label="Videos">
+    <a href="#/" class="mark" aria-label="Back to all videos">R</a>
+    <a class="all" href="#/">All videos</a>
+    <span id="count" aria-live="polite"></span>
+    <button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span></span></button>
+    <button type="button" id="next"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+  </nav>
+</div>
+<noscript><p class="intro">This page needs JavaScript to show the videos.</p></noscript>
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
