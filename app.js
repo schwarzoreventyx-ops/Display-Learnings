@@ -1,8 +1,11 @@
 (function(){
 const S=window.STORIES,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const shape={'bamboo-kit':'big','bhaag-ke':'side','white-tshirt':'side','galat-size':'half','bread-yeast':'half','pakora':'half','breakfast':'half','nale-ba':'big','raft':'side','one-job':'side'};
+const shape={'bamboo-kit':'big','bhaag-ke':'side','white-tshirt':'side','galat-size':'half','bread-yeast':'half','nale-ba':'big','raft':'side','one-job':'side'};
 const pic=s=>`i/${s.id}.jpg`;
+const file=(s,n)=>s.id+(n?'-'+(n+1):'');
+const ad=s=>s.brand!=='Made free'&&s.brand!=='Cutting room';
+const heads=s=>s.heads||{'Made free':['The idea','How it was built','What we learned'],'Cutting room':['What we wanted','What went wrong','What we learned']}[s.brand]||['The problem','Our answer','What we learned'];
 
 $('#grid').innerHTML=S.map(s=>`<a class="tile ${s.wide?'wide':shape[s.id]||''}" data-b="${s.brand}" href="#/${s.id}">
 <img src="${pic(s)}" alt="" loading="lazy"><div class="paper"><h2>${s.title}</h2><p>${s.card}</p><small>${s.brand}</small></div></a>`).join('');
@@ -17,6 +20,8 @@ const rules=[
 ['bread-yeast','Trust the sound, not the script','Set captions to the recorded voice. The AI never keeps to your timing.'],
 ['knocker','End where you began','Finish on “because…” and let the first line answer it. The video loops by itself.'],
 ['nale-ba','One twist is enough','Set one rule, break it once, and end on a question people want to answer.'],
+['double-label','Zoom in on the small print','The AI prints labels twice and drops letters. Check the pack before anything else.'],
+['helmet','Follow every object','If a helmet comes off, it stays off. Check each thing from scene to scene.'],
 ['last-ember-2','Every move needs a why','Pretty shots don’t hide a story that makes no sense.']];
 $('#rules').innerHTML=rules.map(([id,t,d])=>`<a class="rule" href="#/${id}"><img src="i/${id}.jpg" alt="" loading="lazy"><div><b>${t}</b><span>${d}</span></div></a>`).join('');
 
@@ -24,8 +29,9 @@ $('#track').innerHTML=S.map(s=>`<article class="slide ${s.wide?'wide':''}" id="s
 <div class="film"><video preload="none" playsinline poster="${pic(s)}" src="v/${s.id}.mp4"></video>
 <button class="play" type="button" aria-label="Play ${s.title}"><span><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg>Play</span></button></div>
 <div class="story"><h2>${s.title}</h2><p class="meta"><b>${s.brand}</b>&ensp;${s.facts.join(', ')}</p>
-<div class="cols"><div><h3>${s.brand==='Made free'?'The idea':'The problem'}</h3><p>${s.problem}</p></div><div><h3>${s.brand==='Made free'?'How it was built':'Our answer'}</h3><p>${s.answer}</p></div><div><h3>What we learned</h3><p>${s.learned}</p></div></div>
-${s.source?`<p class="source"><b>Sources</b> ${s.source.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>`:''}${s.check?`<p class="check">${s.brand==='Made free'?'':'Still a draft. '}${s.check}</p>`:''}</div></article>`).join('');
+${s.versions?`<div class="vers" role="group" aria-label="Versions">${s.versions.map((t,n)=>`<button type="button" data-n="${n}" aria-pressed="${!n}">${t}</button>`).join('')}</div>`:''}
+<div class="cols"><div><h3>${heads(s)[0]}</h3><p>${s.problem}</p></div><div><h3>${heads(s)[1]}</h3><p>${s.answer}</p></div><div><h3>${heads(s)[2]}</h3><p>${s.learned}</p></div></div>
+${s.source?`<p class="source"><b>Sources</b> ${s.source.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>`:''}${s.check?`<p class="check">${ad(s)?'Still a draft. ':''}${s.check}</p>`:''}</div></article>`).join('');
 
 const track=$('#track'),slides=$$('.slide'),wall=$$('.wall video');
 let at=-1,homeY=0,heard=false,wallOn=!calm;
@@ -36,6 +42,9 @@ $('.still').onclick=()=>{wallOn=!wallOn;setWall()};
 function start(i){const v=slides[i].querySelector('video');v.play().then(()=>{heard=true}).catch(()=>{})}
 slides.forEach((el,i)=>{const v=el.querySelector('video'),b=el.querySelector('.play');
  b.onclick=()=>{start(i);v.focus()};
+ el.querySelectorAll('.vers button').forEach(c=>c.onclick=()=>{const f=file(S[i],+c.dataset.n);
+  el.querySelectorAll('.vers button').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
+  v.poster=`i/${f}.jpg`;v.src=`v/${f}.mp4`;start(i)});
  v.onplay=()=>{b.hidden=true;v.controls=true};
  v.onended=()=>{v.controls=false;v.load();b.hidden=false};
  v.onerror=()=>{b.hidden=false;b.querySelector('span').textContent='This video didn’t load. Tap to try again'};
@@ -64,7 +73,7 @@ addEventListener('keydown',e=>{if($('#deck').hidden||e.target.tagName==='VIDEO'&
 
 function filter(f){$$('.bar button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
  $$('.tile').forEach(a=>{a.hidden=f!=='All'&&a.dataset.b!==f});
- S.forEach((s,i)=>{const a=$$('.tile')[i];a.className='tile '+(s.wide?'wide':f==='All'?shape[s.id]||'':'half')})}
+ S.forEach((s,i)=>{const a=$$('.tile')[i];a.className='tile '+(s.wide?'wide':f==='All'?shape[s.id]||'':ad(s)?'half':'')})}
 $$('.bar button').forEach(b=>b.onclick=()=>{filter(b.dataset.f);const y=$('#grid').getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:calm?'instant':'smooth'})});
 
 function route(){const h=location.hash.replace(/^#\/?/,''),i=S.findIndex(s=>s.id===h),deck=$('#deck'),home=$('#home');
